@@ -1,0 +1,3 @@
+# Chỉ dùng khi deploy bằng dòng lệnh (Supabase CLI). Deploy trên dashboard thì bỏ qua file này.
+[functions.undercover]
+verify_jwt = false
