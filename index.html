@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Undercover Bình Phước</title>
+<meta name="description" content="Ai cũng có một từ bí mật. Có người cầm từ khác, có người chẳng có gì. Mô tả khéo vào kẻo lộ!">
+<meta property="og:title" content="Undercover Bình Phước">
+<meta property="og:description" content="Ai cũng có một từ bí mật. Mô tả khéo vào kẻo lộ!">
+<meta name="theme-color" content="#FF8FBC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23FF8FBC'/%3E%3Ccircle cx='50' cy='60' r='27' fill='%23FFD9B0' stroke='%2324102E' stroke-width='4'/%3E%3Cpath d='M24 54H76L72 68Q62 74 53 64H47Q38 74 28 68Z' fill='%2324102E'/%3E%3Cpath d='M42 77H58' stroke='%2324102E' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M22 44Q24 20 50 24Q76 20 78 44Q50 34 22 44Z' fill='%23E4322B' stroke='%2324102E' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="js/net.js">
+<link rel="modulepreload" href="js/vendor/realtime.js">
+</head>
+<body>
+<div id="net" class="hide" role="status">Mất kết nối, đang thử lại...</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="app"><div class="spin"></div></div>
+<dialog id="dlg" aria-label="Thông tin"><div class="sheet" id="sheet"></div></dialog>
+<script>
+/* Lỡ gõ sai trong config.js thì báo, thay vì đứng ở vòng xoay mãi */
+addEventListener('error', function (e) {
+  var spin = document.querySelector('#app .spin');
+  if (!spin || (e.target !== window && e.target.tagName !== 'SCRIPT')) return;
+  document.getElementById('app').innerHTML = '<main class="wrap"><section class="card"><h2>Trang chưa chạy được</h2><p>Nếu bạn vừa sửa file config.js, hãy kiểm tra lại dấu nháy và dấu chấm phẩy. Nếu không, thử tải lại trang.</p><p class="small dim"></p></section></main>';
+  document.querySelector('#app .dim').textContent = e.message || 'Không tải được ' + (e.target.src || 'mã nguồn');
+}, true);
+</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
